@@ -1,0 +1,98 @@
+<!-- 
+Grupo 7
+SAID ADONAY LAGOS COLINDRES 
+INGRIS NOHEMY MURCIA AYALA
+JENSSY MARIELA OLIVA COTO
+AIDA NICOLE PAZ PAZ
+-->
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Figuras Geométricas</title>
+    <link rel="stylesheet" href="styles.CSS">
+</head>
+  <body>
+
+    <header>
+        <h1>Figuras Personalizadas</h1>
+    </header>
+
+    <main>
+    <div class="container">
+      <div class="card">
+        <h1>Dibujando Figuras</h1>
+        <p class="lead">Selecciona la figura, color y tamaño. El área de la derecha mostrará el resultado en tiempo real.</p>
+
+        <div class="controls">
+          <div class="field">
+            <label>Figura</label>
+            <div class="options" id="figure-options">
+              <button class="btn active" data-shape="circle">Círculo</button>
+              <button class="btn" data-shape="square">Cuadrado</button>
+              <button class="btn" data-shape="triangle">Triángulo</button>
+              <button class="btn" data-shape="rectangle">Rectángulo</button>
+              <button class="btn" data-shape="pentagon">Pentágono</button>
+              <button class="btn" data-shape="hexagon">Hexágono</button>
+              <button class="btn" data-shape="star">Estrella</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Color</label>
+            <div class="options color-palette" id="palette">
+              <button class="btn" data-color="#7c3aed" style="background:#7c3aed;"></button>
+              <button class="btn" data-color="#ef4444" style="background:#ef4444;"></button>
+              <button class="btn" data-color="#f59e0b" style="background:#f59e0b;"></button>
+              <button class="btn" data-color="#10b981" style="background:#10b981;"></button>
+              <button class="btn" data-color="#3b82f6" style="background:#3b82f6;"></button>
+              <button class="btn" data-color="#111827" style="background:#111827;"></button>
+              <div style="margin-left:6px; display:flex; align-items:center; gap:8px;">
+                <input id="color-picker" type="color" value="#7c3aed">
+                <span class="small-muted" id="color-hex">#7c3aed</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Tamaño</label>
+            <div class="options" id="size-options">
+              <button class="btn" data-size="small">Pequeño</button>
+              <button class="btn active" data-size="medium">Mediano</button>
+              <button class="btn" data-size="large">Grande</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Acciones</label>
+            <div class="footer-actions">
+              <button id="btn-reset" class="btn">Limpiar</button>
+              <button id="btn-download" class="btn">Descargar imagen</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card preview-wrap">
+        <h1 style="font-size:16px; margin-bottom:6px;">Vista previa</h1>
+        <div class="preview-stage" id="stage">
+          <div id="shape" class="shape circle medium" style="color: #7c3aed;"></div>
+        </div>
+        <div style="width:100%; display:flex; justify-content:space-between; align-items:center;">
+          <div class="small-muted">Formato: CSS & SVG shapes - Actualiza en tiempo real</div>
+          <div class="small-muted">Tip: Haz clic en "Descargar imagen" para guardar PNG</div>
+        </div>
+      </div>
+    </div>
+    </main>
+    <footer>
+        <p>Grupo 7 / Desarrollo Web con HTML, CSS y JavaScript.</p>
+    </footer>
+
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <script src="script.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,352 @@
+/* Grupo 7
+SAID ADONAY LAGOS COLINDRES 
+INGRIS NOHEMY MURCIA AYALA
+JENSSY MARIELA OLIVA COTO
+AIDA NICOLE PAZ PAZ */
+
+/* Estilos Generales */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg: #f6f7fb;
+    --card: #ffffff;
+    --muted: #6b7280;
+    --gap: 14px;
+    --radius: 12px;
+    --primary: #7c3aed;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: linear-gradient(180deg, var(--bg), #ffffff);
+    color: #111827;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+header {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    color: white;
+    padding: 20px 0;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+/* Main Content */
+main {
+    flex: 1;
+    padding: 40px 20px;
+    width: 100%;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 400px 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+/* Cards */
+.card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.08);
+    border: 1px solid #e6e7eb;
+}
+
+h1 {
+    margin: 0 0 12px 0;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+p.lead {
+    margin: 0 0 20px 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Controls */
+.controls {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+label {
+    font-size: 14px;
+    color: #111827;
+    font-weight: 600;
+}
+
+.options {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* Buttons */
+.btn {
+    background: #f8f9fa;
+    border: 2px solid #e9ecef;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    user-select: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.btn:hover {
+    background: #e9ecef;
+    transform: translateY(-1px);
+}
+
+.btn.active {
+    background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+    color: white;
+    border-color: #7c3aed;
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+}
+
+/* Color Palette */
+.color-palette .btn {
+    padding: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    position: relative;
+}
+
+.color-palette .btn::after {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    right: -4px;
+    bottom: -4px;
+    border-radius: 10px;
+    border: 2px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.color-palette .btn.active::after {
+    border-color: #7c3aed;
+}
+
+.color-picker-container {
+    margin-left: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#color-picker {
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#color-hex {
+    font-family: 'Monaco', 'Consolas', monospace;
+    font-size: 12px;
+}
+
+/* Preview Section */
+.preview-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 500px;
+}
+
+.preview-stage {
+    background: linear-gradient(45deg, #f8fafc 25%, transparent 25%), 
+                linear-gradient(-45deg, #f8fafc 25%, transparent 25%), 
+                linear-gradient(45deg, transparent 75%, #f8fafc 75%), 
+                linear-gradient(-45deg, transparent 75%, #f8fafc 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    border-radius: 12px;
+    width: 100%;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px dashed #e2e8f0;
+    position: relative;
+}
+
+/* Shapes */
+.shape {
+    display: block;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background: currentColor;
+}
+
+.shape.svg-shape {
+    background: transparent;
+}
+
+.shape.small { 
+    width: 80px; 
+    height: 80px; 
+}
+
+.shape.medium { 
+    width: 140px; 
+    height: 140px; 
+}
+
+.shape.large { 
+    width: 220px; 
+    height: 220px; 
+}
+
+.shape.circle {
+    border-radius: 50%;
+}
+
+.shape.square {
+    border-radius: 8px;
+}
+
+.shape.triangle {
+    width: 0;
+    height: 0;
+    background: transparent;
+    border-left: calc(var(--tri-size) / 2) solid transparent;
+    border-right: calc(var(--tri-size) / 2) solid transparent;
+    border-bottom: var(--tri-size) solid currentColor;
+}
+
+.shape.rectangle {
+    width: 220px;
+    height: 120px;
+    border-radius: 10px;
+}
+
+.shape.svg-shape svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Footer Actions */
+.footer-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.footer-actions .btn {
+    flex: 1;
+    padding: 12px;
+    font-weight: 600;
+}
+
+#btn-reset {
+    background: #f8f9fa;
+    color: #6c757d;
+    border: 2px solid #dee2e6;
+}
+
+#btn-reset:hover {
+    background: #e9ecef;
+    color: #495057;
+}
+
+#btn-download {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    border: none;
+}
+
+#btn-download:hover {
+    background: linear-gradient(135deg, #059669, #047857);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+/* Footer */
+footer {
+    background: #1f2937;
+    color: #f8f9fa;
+    text-align: center;
+    padding: 20px;
+    width: 100%;
+    margin-top: auto;
+}
+
+footer p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.small-muted {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        max-width: 600px;
+    }
+    
+    .preview-stage {
+        height: 300px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 16px;
+    }
+    
+    main {
+        padding: 20px 0;
+    }
+    
+    .card {
+        padding: 20px;
+    }
+    
+    .options {
+        justify-content: center;
+    }
+    
+    .footer-actions {
+        flex-direction: column;
+    }
+}
